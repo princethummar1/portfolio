@@ -1,0 +1,29 @@
+@keyframes gridPulse {
+    0%, 100% { opacity: 0.1; }
+    50% { opacity: 0.3; }
+}
+
+.console-output {
+    background: #1a1a1a;
+    border-left: 3px solid #60A5FA;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    white-space: pre-wrap;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.console-success {
+    color: #10B981;
+}
+
+.console-error {
+    color: #EF4444;
+}
+
+.console-log {
+    color: #60A5FA;
+}
