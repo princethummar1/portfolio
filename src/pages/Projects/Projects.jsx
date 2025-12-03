@@ -62,7 +62,7 @@ export default function Projects() {
 
   // State for the humorous toast
   const [toast, setToast] = useState(null);
-  const windowSize = useWindowSize();
+ 
   
   const showToast = (message) => {
     setToast(message);
@@ -201,11 +201,7 @@ export default function Projects() {
               >
                 Notice to Recruiter
               </h4>
-              <p
-                className={`text-sm leading-relaxed text-gray-300 whitespace-pre-line ${
-                  windowSize.width <= 640 ? "text-center" : "text-left"
-                }`}
-              >
+              <p>
                 {toast}
               </p>
             </div>
