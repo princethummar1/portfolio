@@ -68,7 +68,7 @@ const ExperienceCard = ({ title, company, period, description, skills = [], icon
       <div className="relative overflow-hidden rounded-xl border border-gray-800 bg-[#1e1e1e] shadow-2xl transition-transform duration-300 hover:-translate-y-1">
         
         {/* Title Bar / Toolbar */}
-        <div className="flex items-center justify-between border-b border-gray-800 bg-[#252526] px-4 py-3">
+        <div className="flex items-center justify-between border-b border-gray-800 bg-[#252526] px-4 gap-1 py-3">
           <div className="flex items-center gap-4">
             {/* Window Controls */}
             <div className="flex gap-1.5">

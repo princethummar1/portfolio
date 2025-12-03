@@ -315,7 +315,7 @@ export default function Contact() {
             {/* Social Links Outside Form - Right Aligned */}
             <div className="flex justify-center gap-4 mt-8">
               <a
-                href="https://linkedin.com/in/princethummar"
+                href="https://www.linkedin.com/in/prince-thummar-a74aa827a/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
@@ -341,7 +341,7 @@ export default function Contact() {
 
               {/* Instagram */}
               <a
-                href="https://instagram.com/your_username"
+                href="https://instagram.com/prince._thummar"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
@@ -354,7 +354,7 @@ export default function Contact() {
 
               {/* Twitter Button – blue glow hover */}
               <a
-                href="https://x.com/your_username"
+                href="https://x.com/princethummar22"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="X (formerly Twitter)"
