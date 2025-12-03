@@ -43,7 +43,7 @@ const projects = [
   {
     title: "The Project Archives",
     description:
-      " A collection of raw experiments, small prototypes, and ideas that are still a work in progress. It’s not perfect, but it’s where the real learning happens.",
+      " A collection of raw experiments, small prototypes, and ideas that are still a work in progress. It's not perfect, but it's where the real learning happens.",
     src: "/fcard.png",
     color: "#ec4899",
     githubLink: "https://github.com/princethummar1?tab=repositories",
@@ -52,6 +52,30 @@ const projects = [
     isHumorous: true,
   },
 ];
+
+// Window size hook
+function useWindowSize() {
+  const [windowSize, setWindowSize] = useState({
+    width: undefined,
+    height: undefined,
+  });
+
+  useEffect(() => {
+    function handleResize() {
+      setWindowSize({
+        width: window.innerWidth,
+        height: window.innerHeight,
+      });
+    }
+    
+    window.addEventListener("resize", handleResize);
+    handleResize();
+    
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+  
+  return windowSize;
+}
 
 export default function Projects() {
   const container = useRef(null);
@@ -62,7 +86,7 @@ export default function Projects() {
 
   // State for the humorous toast
   const [toast, setToast] = useState(null);
- 
+  const windowSize = useWindowSize();
   
   const showToast = (message) => {
     setToast(message);
@@ -82,29 +106,6 @@ export default function Projects() {
         }
         .project-container {
           height: 90vh;
-        }
-      }
-      .humor-toast {
-        /* Desktop: bottom-center */
-        bottom: 2.5rem;
-        left: 50%;
-        transform: translateX(-50%);
-      }
-      @media screen and (max-width: 640px) {
-        .humor-toast {
-          /* Mobile: modal-like center */
-          top: 50%;
-          left: 50%;
-          bottom: auto;
-          transform: translate(-50%, -50%);
-          width: 90%;
-          padding: 1rem;
-        }
-        .humor-toast h4 {
-          font-size: 1rem;
-        }
-        .humor-toast p {
-          font-size: 0.875rem;
         }
       }
     `;
@@ -165,43 +166,36 @@ export default function Projects() {
       </section>
 
       {/* Humorous Toast Notification */}
-      {/* Humorous Toast Notification */}
       <AnimatePresence>
         {toast && (
           <motion.div
             initial={{ opacity: 0, y: 50, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            className="fixed z-50 flex items-start gap-4 p-5 rounded-2xl bg-[#1e1e1e] border border-gray-700 shadow-2xl max-w-sm"
+            className="fixed z-50 flex items-start gap-4 p-5 rounded-2xl bg-[#1e1e1e] border border-gray-700 shadow-2xl max-w-sm m-2 "
             style={
-              windowSize.width <= 640
+              windowSize.width && windowSize.width <= 420
                 ? {
-                    top: "50%",
-                    left: "50%",
-                    bottom: "auto",
+                    right: "30%",
+                    left: "0",
                     transform: "translate(-50%, -50%)",
-                    width: "90%",
-                    maxWidth: "400px",
                   }
                 : {
-                    left: "50%",
+                    right: "20%",
                     bottom: "2.5rem",
                     transform: "translateX(-50%)",
+                    
                   }
             }
           >
             <div className="p-2 mt-1 text-yellow-500 rounded-full bg-gradient-to-br from-yellow-400/20 to-orange-500/20">
               <Info className="w-5 h-5" />
             </div>
-            <div className="flex-1">
-              <h4
-                className={`mb-1 font-bold text-white ${
-                  windowSize.width <= 640 ? "text-center" : "text-left"
-                }`}
-              >
+            <div className="flex-1 ">
+              <h4 className="mb-1 font-bold text-white">
                 Notice to Recruiter
               </h4>
-              <p>
+              <p className="text-sm text-gray-300 whitespace-pre-line">
                 {toast}
               </p>
             </div>
